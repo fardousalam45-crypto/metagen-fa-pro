@@ -156,14 +156,14 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px}
 @media(prefers-reduced-motion:reduce){#login::before,#login::after,.lgring::before,.lbox,.lb,.sheet,#wel.on,.welc{animation:none!important}}
 
 /* ===== Account login (light glass, with dark toggle) ===== */
-#login{--l1:#f3f6fd;--l2:#dde7fa;--ltx:#0a0f2c;--lmu:#5f6e93;--llk:#1d5cff;--f1:#f8faff;--f2:#e6edfa;--fbd:rgba(255,255,255,.95);--fsh:rgba(70,100,180,.30);--ph:#7b89aa;--ic:#667599;background:radial-gradient(120% 60% at 50% 0%,#fff,transparent 70%),linear-gradient(180deg,var(--l1),var(--l2));color:var(--ltx);padding:0;align-items:stretch;justify-content:stretch;overflow:auto;color-scheme:light}
+#login{--l1:#f3f6fd;--l2:#dde7fa;--ltx:#0a0f2c;--lmu:#5f6e93;--llk:#1d5cff;--f1:#f8faff;--f2:#e6edfa;--fbd:rgba(255,255,255,.95);--fsh:rgba(70,100,180,.30);--ph:#7b89aa;--ic:#667599;background:radial-gradient(120% 60% at 50% 0%,#fff,transparent 70%),linear-gradient(180deg,var(--l1),var(--l2));color:var(--ltx);padding:0;flex-direction:column;align-items:center;justify-content:stretch;overflow-x:hidden;overflow-y:auto;color-scheme:light}
 #login[data-lt=dark]{--l1:#0d1226;--l2:#070a18;--ltx:#fff;--lmu:#98a5c9;--llk:#79a2ff;--f1:#171e3b;--f2:#10152c;--fbd:rgba(255,255,255,.09);--fsh:rgba(0,0,0,.65);--ph:#6d7aa2;--ic:#8b99c6;background:radial-gradient(110% 60% at 50% 0%,rgba(60,90,255,.22),transparent 70%),linear-gradient(180deg,var(--l1),var(--l2));color-scheme:dark}
 #login::before,#login::after{display:none!important}
 #login .dc{position:absolute;border-radius:50%;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(165,192,252,.6));box-shadow:inset 0 0 0 11px rgba(110,145,245,.20),0 26px 60px -24px rgba(60,90,200,.55)}
 #login[data-lt=dark] .dc{background:linear-gradient(145deg,rgba(90,120,255,.30),rgba(30,40,110,.25));box-shadow:inset 0 0 0 11px rgba(120,150,255,.10),0 26px 60px -24px #000}
 .d1{width:270px;height:270px;left:-120px;top:-130px}.d2{width:120px;height:120px;right:-62px;top:30%}.d3{width:210px;height:210px;left:-100px;bottom:-90px}.d4{width:310px;height:310px;right:-130px;bottom:-150px}
-.lth{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:3;width:46px;height:46px;border-radius:15px;border:1px solid var(--fbd);background:linear-gradient(180deg,var(--f1),var(--f2));box-shadow:0 10px 24px -12px var(--fsh);font-size:19px;cursor:pointer;color:var(--ltx)}
-.lcol{position:relative;z-index:2;width:100%;max-width:390px;margin:auto;padding:calc(34px + env(safe-area-inset-top,0px)) 24px calc(26px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.lth{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:5;width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:15px;border:1px solid var(--fbd);background:linear-gradient(180deg,var(--f1),var(--f2));box-shadow:0 10px 24px -12px var(--fsh);font-size:19px;cursor:pointer;color:var(--ltx)}
+.lcol{position:relative;z-index:2;width:100%;max-width:390px;margin:auto;padding:calc(44px + env(safe-area-inset-top,0px)) 24px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
 .lglass{width:136px;height:136px;border-radius:42px;display:grid;place-items:center;background:linear-gradient(160deg,#fff,var(--f2));box-shadow:0 30px 50px -24px var(--fsh),inset 0 0 0 1px var(--fbd),inset 0 -10px 24px rgba(110,145,245,.18)}
 #login[data-lt=dark] .lglass{background:linear-gradient(160deg,#1b2347,var(--f2))}
 .lglass img{width:96px;height:96px;border-radius:30px;object-fit:cover;box-shadow:0 12px 26px -10px var(--fsh)}
@@ -189,7 +189,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:18px}
 .lbtn .ar{position:absolute;right:9px;top:9px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center}.lbtn .ar svg{width:22px;height:22px}
 .lbtn.busy{opacity:.75;pointer-events:none}.lbtn.busy .ar svg{animation:spin 1s linear infinite;opacity:.0}.lbtn.busy .ar::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite}
 .lmethods{display:grid;grid-template-columns:1fr;gap:10px;width:100%;margin-bottom:18px}
-.lmethod{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:9px 10px;border-radius:18px;cursor:pointer;background:linear-gradient(180deg,var(--f1),var(--f2));border:1px solid var(--fbd);box-shadow:0 10px 22px -15px var(--fsh);color:var(--ltx);font:inherit;font-size:12.5px;line-height:1.22;font-weight:800;text-align:left;transition:transform .15s,border-color .2s,box-shadow .2s,background .2s}
+.lmethod{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 16px;border-radius:18px;cursor:pointer;background:linear-gradient(180deg,var(--f1),var(--f2));border:1px solid var(--fbd);box-shadow:0 10px 22px -15px var(--fsh);color:var(--ltx);font:inherit;font-size:15px;line-height:1.22;font-weight:800;text-align:center;transition:transform .15s,border-color .2s,box-shadow .2s,background .2s}
 .lmethod:active{transform:scale(.97)}
 .lmethod:disabled{opacity:.65;pointer-events:none}
 .lmethod:hover,.lmethod.on{border-color:#4a7bff;box-shadow:0 0 0 2.5px rgba(74,123,255,.26),0 12px 24px -15px var(--fsh)}
@@ -1213,14 +1213,6 @@ h1{font-size:clamp(18px,4.8vw,24px);margin:2px 0 10px}
 <label class="fld"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="sPass2" type="password" autocomplete="new-password" placeholder="Confirm password"><button class="eye" type="button" data-for="sPass2" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path class="sl" d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></label>
 <button class="lbtn" type="submit"><span class="tx">Create account</span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 <div class="lfine">Already have an account? <button class="lnk" type="button" data-go="login">Log in with Gmail</button></div>
-</form>
-<form class="lf" id="fReset" data-s="reset" hidden novalidate>
-<div id="rEmailBox"><label class="fld"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v12H4z M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><input id="rEmail" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Your Gmail / Email address"></label></div>
-</div>
-<label class="fld"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="rPass1" type="password" autocomplete="new-password" placeholder="New password (6+ characters)"><button class="eye" type="button" data-for="rPass1" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path class="sl" d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></label>
-<label class="fld"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="rPass2" type="password" autocomplete="new-password" placeholder="Confirm new password"><button class="eye" type="button" data-for="rPass2" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path class="sl" d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></label>
-<button class="lbtn" type="submit"><span class="tx">Reset &amp; Sign In</span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-<div class="lfine"><button class="lnk" type="button" id="rBackBtn">← Back to Sign In</button></div>
 </form>
 <div class="lmsg" id="lmsg" role="alert"></div>
 <div class="lauthhelp" id="lAuthHelp" hidden></div>
@@ -5231,8 +5223,7 @@ useAcct();
  const memAcct={[KEY]:{}};
   const TT={
   login:['Welcome Back','Sign in with Google or Gmail'],
-  signup:['Create Account','Sign up with Gmail and password'],
-  reset:['Reset Password','Set a new password for your account']
+  signup:['Create Account','Sign up with Gmail and password']
  };
  const msg=(t,k)=>{const m=$('lmsg');m.textContent=t||'';m.className='lmsg'+(k?' '+k:'')};
  function go(s,opts){
@@ -5244,7 +5235,7 @@ useAcct();
   $('lTitle').textContent=TT[s][0];$('lSub').textContent=TT[s][1];msg('');
   if($('lAuthHelp')){$('lAuthHelp').hidden=true;$('lAuthHelp').innerHTML=''}
   if(!(opts&&opts.noFocus))setTimeout(()=>{try{
-   const tid=s==='login'?'lEmail':(s==='signup'?'sEmail':'rEmail');
+   const tid=s==='signup'?'sEmail':'lEmail';
    if($(tid))$(tid).focus();
   }catch(e){}},80)
  }
@@ -5338,7 +5329,7 @@ useAcct();
  }
  async function saveCred(id,pw){try{if(window.PasswordCredential&&navigator.credentials&&navigator.credentials.store)await navigator.credentials.store(new PasswordCredential({id,password:pw,name:id}))}catch(e){}}
  const busy=(f,on)=>{const b=f.querySelector('.lbtn');if(b)b.classList.toggle('busy',on)};
- const clearPwInputs=()=>['lPass','sPass','sPass2','rPass1','rPass2'].forEach(i=>{if($(i))$(i).value=''});
+ const clearPwInputs=()=>['lPass','sPass','sPass2'].forEach(i=>{if($(i))$(i).value=''});
  const cacheLocalRec=async(storeKey,id,pw,extraName)=>{
   const a=getA(storeKey);
   const salt=randBytes(16);
@@ -5371,8 +5362,6 @@ useAcct();
   go('login');
   return true;
  };
- if($('lForgotBtn'))$('lForgotBtn').onclick=()=>{if($('rEmail')&&$('lEmail'))$('rEmail').value=$('lEmail').value;go('reset')};
- if($('rBackBtn'))$('rBackBtn').onclick=()=>go('login');
  (async()=>{
   await Promise.all([hydrateKey(KEY),hydrateKey('fam_accts')]);
   if(U){
@@ -5384,18 +5373,20 @@ useAcct();
  })();
  // ===== Email accounts: Firebase Auth + Firestore sync =====
  const FCFG={apiKey:'AIzaSyAA-jPPqdYzeIUhUQNIsAvXeC_sZhEsxok',authDomain:'fa-meta-gen-pro.firebaseapp.com',projectId:'fa-meta-gen-pro',storageBucket:'fa-meta-gen-pro.firebasestorage.app',messagingSenderId:'684628866219',appId:'1:684628866219:web:1a688efb55e10704d433ee'};
- let fbP=null,ready='',sig='';
+ let fbP=null,fbReady=null,ready='',sig='';
  const FB=()=>fbP||(fbP=(async()=>{const u='https://www.gstatic.com/firebasejs/11.4.0/firebase-';
   const [A,au,fs]=await Promise.all([import(u+'app.js'),import(u+'auth.js'),import(u+'firestore.js')]);
   const app=A.initializeApp(FCFG,'fa-account'),auth=au.getAuth(app);await auth.authStateReady();
-  return{au,fs,auth,db:fs.getFirestore(app)}})().catch(e=>{fbP=null;throw e}));
+  fbReady={au,fs,auth,db:fs.getFirestore(app)};
+  return fbReady})().catch(e=>{fbP=null;fbReady=null;throw e}));
  const ref=f=>f.fs.doc(f.db,'users',f.auth.currentUser.uid,'appData','state');
  const snapshot=em=>({wallet:localStorage.getItem('fam1:'+em),ai:localStorage.getItem('fcg'),plan:localStorage.getItem('fa-plan')});
  const put=(k,v)=>{if(v){localStorage.setItem(k,v);try{VAULT.set(k,v)}catch(e){}}};
  const showAi=()=>{let o=null;try{o=JSON.parse(localStorage.getItem('fcg')||'null')}catch(e){}
   if(o){$('prov').value=o.p||'gemini';$('apiKey').value=o.k||'';$('model').value=o.m||'';$('remember').checked=true}};
- async function pull(em){const f=await FB(),d=await f.fs.getDocFromServer(ref(f));
-  if(d.exists()){const x=d.data();put('fam1:'+em,x.wallet);put('fcg',x.ai);put('fa-plan',x.plan);sig=JSON.stringify(snapshot(em))}else sig='';
+ async function pull(em){const f=await FB();const r=ref(f);let d=null;
+  try{d=await f.fs.getDocFromServer(r)}catch(_){d=await f.fs.getDoc(r)}
+  if(d&&d.exists()){const x=d.data()||{};put('fam1:'+em,x.wallet);put('fcg',x.ai);put('fa-plan',x.plan);sig=JSON.stringify(snapshot(em))}else sig='';
   ready=em;showAi()}
  async function push(){const f=await FB(),c=f.auth.currentUser;if(!c||!ready||c.email!==ready)return;
   const data=snapshot(ready),n=JSON.stringify(data);if(n===sig)return;
@@ -5405,7 +5396,7 @@ useAcct();
  $('so').addEventListener('click',()=>{const done=push().catch(()=>{});ready='';
   localStorage.removeItem('fcg');localStorage.removeItem('fa-plan');$('apiKey').value='';
   done.then(()=>FB()).then(f=>f.au.signOut(f.auth)).catch(()=>{})},true);
- const why=er=>({'auth/invalid-credential':'Wrong email or password. New here? Tap Sign up.','auth/email-already-in-use':'This email already has an account. Please log in.','auth/network-request-failed':'No internet connection.','auth/too-many-requests':'Too many attempts. Try again later.'}[er.code]||('Could not continue: '+(er.code||er.message)));
+ const why=er=>({'auth/invalid-credential':'Wrong email or password. New here? Tap Sign up.','auth/user-not-found':'No account found with this email. Tap Sign up.','auth/wrong-password':'Wrong password. Try again or tap Forgot password.','auth/invalid-email':'Enter a valid Gmail / email address.','auth/weak-password':'Password must be at least 6 characters.','auth/email-already-in-use':'This email already has an account. Please log in.','auth/network-request-failed':'No internet connection. Check your network and retry.','auth/too-many-requests':'Too many attempts. Try again later.'}[er&&er.code]||('Could not continue: '+((er&&(er.code||er.message))||'Unknown error')));
  async function cloudEnter(em,pw,create){
   const f=await FB();let isNew=false;
   await hydrateKey(KEY);await hydrateKey('fam1:'+em);
@@ -5416,39 +5407,101 @@ useAcct();
    if(create&&er.code==='auth/email-already-in-use')await f.au.signInWithEmailAndPassword(f.auth,em,pw);
    else if(!create&&er.code==='auth/invalid-credential'&&rec&&await verifyRecHash(pw,rec)){try{await make()}catch(_){throw er}}
    else throw er}
-  await pull(em);
+  try{await pull(em)}catch(_){}
   await cacheLocalRec(KEY,em,pw,(rec&&rec.n)||'');
   await enterEmail(em,pw,isNew,(rec&&rec.n)||'');showAi()}
  const submit=(create)=>async e=>{e.preventDefault();const f=e.target,em=cleanE($(create?'sEmail':'lEmail').value),pw=$(create?'sPass':'lPass').value;
   if(!emailOk(em)){msg('Enter a valid Gmail / email address.','err');return}
   if(pw.length<(create?6:1)){msg(create?'Password must be at least 6 characters.':'Enter your password.','err');return}
   if(create&&pw!==$('sPass2').value){msg('Passwords do not match.','err');return}
-  msg('');busy(f,true);
+  msg('');if($('lAuthHelp')){$('lAuthHelp').hidden=true;$('lAuthHelp').innerHTML=''}
+  busy(f,true);
   try{await cloudEnter(em,pw,create)}catch(er){msg(why(er),'err')}finally{busy(f,false)}};
+ async function finishGoogleUser(g){
+  if(!g||!g.email)throw new Error('Google account email was not returned.');
+  const em=cleanE(g.email);
+  try{await hydrateKey('fam_accts')}catch(_){}
+  try{await hydrateKey('fam1:'+em)}catch(_){}
+  const old=getAccts().find(z=>ukey(z)===em);
+  login({provider:'google',email:em,id:em,uid:g.uid,name:g.displayName||em.split('@')[0],pic:g.photoURL||(old&&old.pic)||'',verified:true});
+  showAi();go('login');
+  pull(em).then(()=>{useAcct(false);showAi()}).catch(()=>{});
+ }
+ function showGoogleAuthHelp(code){
+  const h=$('lAuthHelp');if(!h)return;
+  const host=String(location.hostname||'');
+  const inFrame=(()=>{try{return window.self!==window.top}catch(_){return true}})();
+  const liveUrl=typeof window.FA_CANONICAL_APP_URL==='function'?window.FA_CANONICAL_APP_URL():'https://fardousalam45-crypto.github.io/metagen-fa-pro/';
+  const fbUrl='https://console.firebase.google.com/project/fa-meta-gen-pro/authentication/settings';
+  h.textContent='';
+  const b=document.createElement('b');
+  const p=document.createElement('div');
+  const act=document.createElement('div');act.className='lauthhelp-act';
+  if(code==='auth/unauthorized-domain'){
+   b.textContent=inFrame?'Preview domain not authorized for Google Sign-In':'Authorize this domain for Google Sign-In';
+   p.append('Current domain: ');
+   const c=document.createElement('code');c.textContent=host||'unknown';p.append(c);
+   if(inFrame){p.append(' · Google login works directly on your live site, or copy this domain into Firebase Authorized Domains.')}
+   else{p.append(' · Add it under Firebase Authentication → Settings → Authorized domains.')}
+   const cp=document.createElement('button');cp.type='button';cp.className='lauthhelp-btn';cp.textContent='Copy Domain';
+   cp.onclick=()=>{try{navigator.clipboard.writeText(host)}catch(_){}cp.textContent='Copied!';setTimeout(()=>cp.textContent='Copy Domain',1500)};
+   const aFb=document.createElement('a');aFb.className='lauthhelp-btn';aFb.href=fbUrl;aFb.target='_blank';aFb.rel='noopener noreferrer';aFb.textContent='Firebase Settings';
+   act.append(cp,aFb);
+   if(inFrame||host!=='fardousalam45-crypto.github.io'){
+    const aLive=document.createElement('a');aLive.className='lauthhelp-btn pri';aLive.href=liveUrl;aLive.target='_blank';aLive.rel='noopener noreferrer';aLive.textContent='Open Live App';
+    act.append(aLive);
+   }
+  }else if(code==='auth/popup-blocked'||code==='auth/operation-not-supported-in-this-environment'||code==='auth/web-storage-unsupported'||code==='auth/internal-error'){
+   b.textContent=inFrame?'Google popup blocked in Preview':'Allow popup or open in Chrome';
+   p.textContent=inFrame?'This preview frame blocked the Google popup. Open the live app in a full browser tab to sign in with Google, or use Gmail & password below.':'Tap "Continue with Google" again or open the site directly in Chrome to complete sign-in.';
+   const aLive=document.createElement('a');aLive.className='lauthhelp-btn pri';aLive.href=liveUrl;aLive.target='_blank';aLive.rel='noopener noreferrer';aLive.textContent='Open in Chrome';
+   act.append(aLive);
+  }else{return}
+  h.append(b,p,act);h.hidden=false;
+ }
  if($('lGooglePopupBtn'))$('lGooglePopupBtn').onclick=async()=>{
   const b=$('lGooglePopupBtn');b.disabled=true;msg('');
+  if($('lAuthHelp')){$('lAuthHelp').hidden=true;$('lAuthHelp').innerHTML=''}
+  const inFrame=(()=>{try{return window.self!==window.top}catch(_){return true}})();
+  let f=fbReady,p=null,popP=null;
   try{
-   const f=await FB(),p=new f.au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
-   const g=(await f.au.signInWithPopup(f.auth,p)).user,em=cleanE(g.email);
-   await pull(em);await hydrateKey('fam_accts');
-   const old=getAccts().find(z=>ukey(z)===em);
-   login({provider:'google',email:em,id:em,uid:g.uid,name:g.displayName||em.split('@')[0],pic:g.photoURL||(old&&old.pic)||'',verified:true});
-   showAi();go('login');
+   if(f){
+    p=new f.au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+    popP=f.au.signInWithPopup(f.auth,p);
+   }else{
+    f=await FB();
+    p=new f.au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+    popP=f.au.signInWithPopup(f.auth,p);
+   }
+   const res=await popP;
+   await finishGoogleUser(res&&res.user);
   }catch(er){
-   const m={'auth/unauthorized-domain':'Add "'+location.hostname+'" in Firebase → Authentication → Settings → Authorized domains.',
+   const code=String((er&&er.code)||'');
+   if(!inFrame&&f&&p&&(code==='auth/popup-blocked'||code==='auth/operation-not-supported-in-this-environment'||code==='auth/web-storage-unsupported'||code==='auth/internal-error')){
+    try{msg('Redirecting to Google sign-in...');await f.au.signInWithRedirect(f.auth,p);return}catch(_){}
+   }
+   const m={'auth/unauthorized-domain':'This domain ("'+location.hostname+'") is not added in Firebase Authorized domains.',
     'auth/operation-not-allowed':'Enable Google in Firebase → Authentication → Sign-in method.',
     'auth/popup-blocked':'Popup was blocked. Tap the button again, or open the site in Chrome.',
-    'auth/popup-closed-by-user':'Sign-in was cancelled.'};
-   msg(m[er.code]||why(er),'err');
+    'auth/popup-closed-by-user':'Sign-in was cancelled.',
+    'auth/cancelled-popup-request':'Sign-in was cancelled. Tap Continue with Google again.',
+    'auth/account-exists-with-different-credential':'This email uses Gmail & password login. Sign in below with your password.'};
+   msg(m[code]||why(er),'err');
+   showGoogleAuthHelp(code);
   }finally{b.disabled=false}
  };
- FB().catch(()=>{});
+ FB().then(async f=>{
+  try{
+   const rr=await f.au.getRedirectResult(f.auth);
+   if(rr&&rr.user)await finishGoogleUser(rr.user);
+  }catch(er){if(er&&er.code)msg(why(er),'err')}
+ }).catch(()=>{});
  $('fLogin').onsubmit=submit(false);
  $('fSignup').onsubmit=submit(true);
  if($('lForgotBtn'))$('lForgotBtn').onclick=async()=>{const em=cleanE($('lEmail').value);
   if(!emailOk(em)){msg('Type your email first, then tap Forgot password.','err');return}
-  try{const f=await FB();await f.au.sendPasswordResetEmail(f.auth,em);msg('Password reset email sent. Check your inbox and spam.')}catch(er){msg(why(er),'err')}};
- if(U&&(U.provider==='email'||U.provider==='google'))FB().then(async f=>{if(f.auth.currentUser&&f.auth.currentUser.email===U.email){await pull(U.email);useAcct(false)}}).catch(()=>{});
+  try{const f=await FB();await f.au.sendPasswordResetEmail(f.auth,em);msg('Password reset email sent. Check your inbox and spam.','ok')}catch(er){msg(why(er),'err')}};
+ if(U&&(U.provider==='email'||U.provider==='google'))FB().then(async f=>{if(f.auth.currentUser&&f.auth.currentUser.email===U.email){try{await pull(U.email);useAcct(false)}catch(_){}}}).catch(()=>{});
  if(typeof openProf==='function'&&typeof closeProf==='function'){
  $('av').onclick=openProf;$('av').setAttribute('role','button');$('av').setAttribute('aria-label','Open my profile');
  $('pX').onclick=closeProf;$('prof').onclick=e=>{if(e.target===$('prof'))closeProf()};
