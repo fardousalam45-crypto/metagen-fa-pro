@@ -8408,7 +8408,7 @@ document.addEventListener('click',function(e){
 var SHARED_APK_URL='https://fastidious-blini-e0cc96.netlify.app/';
 function getShareApkUrl(){
  try{
-  if(typeof isDevOrigin==='function'&&!isDevOrigin())return location.origin+'/';
+  if(typeof isDevOrigin==='function'&&!isDevOrigin())return location.origin+location.pathname.replace(/index\.html$/i,'');
  }catch(e){}
  return SHARED_APK_URL;
 }
