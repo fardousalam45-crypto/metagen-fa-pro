@@ -5373,29 +5373,49 @@ useAcct();
  })();
  // ===== Email accounts: Firebase Auth + Firestore sync =====
  const FCFG={apiKey:'AIzaSyAA-jPPqdYzeIUhUQNIsAvXeC_sZhEsxok',authDomain:'fa-meta-gen-pro.firebaseapp.com',projectId:'fa-meta-gen-pro',storageBucket:'fa-meta-gen-pro.firebasestorage.app',messagingSenderId:'684628866219',appId:'1:684628866219:web:1a688efb55e10704d433ee'};
- let fbP=null,fbReady=null,ready='',sig='';
+ const GCFG_FALLBACK={projectId:'gen-lang-client-0890936121',appId:'1:193269772900:web:7847c6dcc47a6a9c676571',apiKey:'AIzaSyAZyTMTfkM_TaxlDA5ykH-7xOM9rYBnXFs',authDomain:'gen-lang-client-0890936121.firebaseapp.com',firestoreDatabaseId:'ai-studio-metagenfapro-d41f1222-e1fd-4af0-ad1b-eb7d320b86d5',storageBucket:'gen-lang-client-0890936121.firebasestorage.app',messagingSenderId:'193269772900'};
+ const USE_LEGACY_GOOGLE_HOST=/\.github\.io$/i.test(String(location.hostname||''));
+ let fbP=null,fbReady=null,fbGP=null,fbGoogleReady=null,ready='',sig='';
  const FB=()=>fbP||(fbP=(async()=>{const u='https://www.gstatic.com/firebasejs/11.4.0/firebase-';
   const [A,au,fs]=await Promise.all([import(u+'app.js'),import(u+'auth.js'),import(u+'firestore.js')]);
-  const app=A.initializeApp(FCFG,'fa-account'),auth=au.getAuth(app);await auth.authStateReady();
-  fbReady={au,fs,auth,db:fs.getFirestore(app)};
+  const app=(A.getApps&&A.getApps().find(a=>a.name==='fa-account'))||A.initializeApp(FCFG,'fa-account'),auth=au.getAuth(app);await auth.authStateReady();
+  fbReady={au,fs,auth,db:fs.getFirestore(app),cfg:FCFG};
   return fbReady})().catch(e=>{fbP=null;fbReady=null;throw e}));
+ const FB_GOOGLE=()=>USE_LEGACY_GOOGLE_HOST?FB():(fbGP||(fbGP=(async()=>{const u='https://www.gstatic.com/firebasejs/11.4.0/firebase-';
+  let gcfg=GCFG_FALLBACK;
+  try{const cr=await fetch('/firebase-applet-config.json',{cache:'no-store'});if(cr&&cr.ok){const cj=await cr.json().catch(()=>null);if(cj&&cj.apiKey&&cj.projectId)gcfg=cj}}catch(_){}
+  const [A,au,fs]=await Promise.all([import(u+'app.js'),import(u+'auth.js'),import(u+'firestore.js')]);
+  const app=(A.getApps&&A.getApps().find(a=>a.name==='[DEFAULT]'))||A.initializeApp(gcfg);
+  const auth=au.getAuth(app);await auth.authStateReady();
+  const db=gcfg.firestoreDatabaseId?fs.getFirestore(app,gcfg.firestoreDatabaseId):fs.getFirestore(app);
+  fbGoogleReady={au,fs,auth,db,cfg:gcfg};
+  return fbGoogleReady})().catch(e=>{fbGP=null;fbGoogleReady=null;throw e})));
+ const activeFB=async()=>{
+  if(fbGoogleReady&&fbGoogleReady.auth&&fbGoogleReady.auth.currentUser)return fbGoogleReady;
+  if(fbReady&&fbReady.auth&&fbReady.auth.currentUser)return fbReady;
+  try{const g=await FB_GOOGLE();if(g&&g.auth&&g.auth.currentUser)return g}catch(_){}
+  return FB();
+ };
  const ref=f=>f.fs.doc(f.db,'users',f.auth.currentUser.uid,'appData','state');
  const snapshot=em=>({wallet:localStorage.getItem('fam1:'+em),ai:localStorage.getItem('fcg'),plan:localStorage.getItem('fa-plan')});
  const put=(k,v)=>{if(v){localStorage.setItem(k,v);try{VAULT.set(k,v)}catch(e){}}};
  const showAi=()=>{let o=null;try{o=JSON.parse(localStorage.getItem('fcg')||'null')}catch(e){}
   if(o){$('prov').value=o.p||'gemini';$('apiKey').value=o.k||'';$('model').value=o.m||'';$('remember').checked=true}};
- async function pull(em){const f=await FB();const r=ref(f);let d=null;
+ async function pull(em){const f=await activeFB();if(!f||!f.auth||!f.auth.currentUser)return;const r=ref(f);let d=null;
   try{d=await f.fs.getDocFromServer(r)}catch(_){d=await f.fs.getDoc(r)}
   if(d&&d.exists()){const x=d.data()||{};put('fam1:'+em,x.wallet);put('fcg',x.ai);put('fa-plan',x.plan);sig=JSON.stringify(snapshot(em))}else sig='';
   ready=em;showAi()}
- async function push(){const f=await FB(),c=f.auth.currentUser;if(!c||!ready||c.email!==ready)return;
+ async function push(){const f=await activeFB(),c=f&&f.auth&&f.auth.currentUser;if(!c||!ready||c.email!==ready)return;
   const data=snapshot(ready),n=JSON.stringify(data);if(n===sig)return;
   await f.fs.setDoc(ref(f),data,{merge:true});sig=n}
  const tick=()=>{if(U&&U.email===ready)push().catch(()=>{})};
  setInterval(tick,3000);document.addEventListener('visibilitychange',tick);
  $('so').addEventListener('click',()=>{const done=push().catch(()=>{});ready='';
   localStorage.removeItem('fcg');localStorage.removeItem('fa-plan');$('apiKey').value='';
-  done.then(()=>FB()).then(f=>f.au.signOut(f.auth)).catch(()=>{})},true);
+  done.then(()=>Promise.allSettled([
+   fbReady?fbReady.au.signOut(fbReady.auth):Promise.resolve(),
+   fbGoogleReady?fbGoogleReady.au.signOut(fbGoogleReady.auth):Promise.resolve()
+  ])).catch(()=>{})},true);
  const why=er=>({'auth/invalid-credential':'Wrong email or password. New here? Tap Sign up.','auth/user-not-found':'No account found with this email. Tap Sign up.','auth/wrong-password':'Wrong password. Try again or tap Forgot password.','auth/invalid-email':'Enter a valid Gmail / email address.','auth/weak-password':'Password must be at least 6 characters.','auth/email-already-in-use':'This email already has an account. Please log in.','auth/network-request-failed':'No internet connection. Check your network and retry.','auth/too-many-requests':'Too many attempts. Try again later.'}[er&&er.code]||('Could not continue: '+((er&&(er.code||er.message))||'Unknown error')));
  async function cloudEnter(em,pw,create){
   const f=await FB();let isNew=false;
@@ -5432,7 +5452,8 @@ useAcct();
   const host=String(location.hostname||'');
   const inFrame=(()=>{try{return window.self!==window.top}catch(_){return true}})();
   const liveUrl=typeof window.FA_CANONICAL_APP_URL==='function'?window.FA_CANONICAL_APP_URL():'https://fardousalam45-crypto.github.io/metagen-fa-pro/';
-  const fbUrl='https://console.firebase.google.com/project/fa-meta-gen-pro/authentication/settings';
+  const activePid=(fbGoogleReady&&fbGoogleReady.cfg&&fbGoogleReady.cfg.projectId)||GCFG_FALLBACK.projectId||'fa-meta-gen-pro';
+  const fbUrl='https://console.firebase.google.com/project/'+encodeURIComponent(activePid)+'/authentication/settings';
   h.textContent='';
   const b=document.createElement('b');
   const p=document.createElement('div');
@@ -5453,7 +5474,7 @@ useAcct();
    }
   }else if(code==='auth/popup-blocked'||code==='auth/operation-not-supported-in-this-environment'||code==='auth/web-storage-unsupported'||code==='auth/internal-error'){
    b.textContent=inFrame?'Google popup blocked in Preview':'Allow popup or open in Chrome';
-   p.textContent=inFrame?'This preview frame blocked the Google popup. Open the live app in a full browser tab to sign in with Google, or use Gmail & password below.':'Tap "Continue with Google" again or open the site directly in Chrome to complete sign-in.';
+   p.textContent=inFrame?'This preview frame blocked the Google popup. Allow popups or tap "Continue with Google" again to pick your email.':'Tap "Continue with Google" again or open the site directly in Chrome to complete sign-in.';
    const aLive=document.createElement('a');aLive.className='lauthhelp-btn pri';aLive.href=liveUrl;aLive.target='_blank';aLive.rel='noopener noreferrer';aLive.textContent='Open in Chrome';
    act.append(aLive);
   }else{return}
@@ -5463,13 +5484,13 @@ useAcct();
   const b=$('lGooglePopupBtn');b.disabled=true;msg('');
   if($('lAuthHelp')){$('lAuthHelp').hidden=true;$('lAuthHelp').innerHTML=''}
   const inFrame=(()=>{try{return window.self!==window.top}catch(_){return true}})();
-  let f=fbReady,p=null,popP=null;
+  let f=USE_LEGACY_GOOGLE_HOST?fbReady:fbGoogleReady,p=null,popP=null;
   try{
    if(f){
     p=new f.au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
     popP=f.au.signInWithPopup(f.auth,p);
    }else{
-    f=await FB();
+    f=await FB_GOOGLE();
     p=new f.au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
     popP=f.au.signInWithPopup(f.auth,p);
    }
@@ -5482,7 +5503,7 @@ useAcct();
    }
    const m={'auth/unauthorized-domain':'This domain ("'+location.hostname+'") is not added in Firebase Authorized domains.',
     'auth/operation-not-allowed':'Enable Google in Firebase → Authentication → Sign-in method.',
-    'auth/popup-blocked':'Popup was blocked. Tap the button again, or open the site in Chrome.',
+    'auth/popup-blocked':'Popup was blocked. Allow popups in your browser and tap Continue with Google again.',
     'auth/popup-closed-by-user':'Sign-in was cancelled.',
     'auth/cancelled-popup-request':'Sign-in was cancelled. Tap Continue with Google again.',
     'auth/account-exists-with-different-credential':'This email uses Gmail & password login. Sign in below with your password.'};
@@ -5490,7 +5511,7 @@ useAcct();
    showGoogleAuthHelp(code);
   }finally{b.disabled=false}
  };
- FB().then(async f=>{
+ FB_GOOGLE().then(async f=>{
   try{
    const rr=await f.au.getRedirectResult(f.auth);
    if(rr&&rr.user)await finishGoogleUser(rr.user);
@@ -5501,7 +5522,7 @@ useAcct();
  if($('lForgotBtn'))$('lForgotBtn').onclick=async()=>{const em=cleanE($('lEmail').value);
   if(!emailOk(em)){msg('Type your email first, then tap Forgot password.','err');return}
   try{const f=await FB();await f.au.sendPasswordResetEmail(f.auth,em);msg('Password reset email sent. Check your inbox and spam.','ok')}catch(er){msg(why(er),'err')}};
- if(U&&(U.provider==='email'||U.provider==='google'))FB().then(async f=>{if(f.auth.currentUser&&f.auth.currentUser.email===U.email){try{await pull(U.email);useAcct(false)}catch(_){}}}).catch(()=>{});
+ if(U&&(U.provider==='email'||U.provider==='google'))activeFB().then(async f=>{if(f&&f.auth&&f.auth.currentUser&&f.auth.currentUser.email===U.email){try{await pull(U.email);useAcct(false)}catch(_){}}}).catch(()=>{});
  if(typeof openProf==='function'&&typeof closeProf==='function'){
  $('av').onclick=openProf;$('av').setAttribute('role','button');$('av').setAttribute('aria-label','Open my profile');
  $('pX').onclick=closeProf;$('prof').onclick=e=>{if(e.target===$('prof'))closeProf()};
@@ -8984,16 +9005,27 @@ try{var __t0=new URLSearchParams(location.search).get('tool');if(__t0)openTool(_
           import('https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js'),
           import('https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js'),
           import('https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js'),
-          Promise.resolve(new Response("{\"projectId\": \"gen-lang-client-0958015245\", \"appId\": \"1:120955838767:web:5b586fa8ae3466fd7b01da\", \"apiKey\": \"AIzaSyBbkXiU8eNVPb7MCIfmSi2xGBuUU66ynnY\", \"authDomain\": \"gen-lang-client-0958015245.firebaseapp.com\", \"firestoreDatabaseId\": \"ai-studio-fametagenpro-b08bb488-0584-4f3a-9e05-ee654fb0b72c\", \"storageBucket\": \"gen-lang-client-0958015245.firebasestorage.app\", \"messagingSenderId\": \"120955838767\", \"measurementId\": \"\", \"oAuthClientId\": \"120955838767-s1mm1jslq9hcairu64bbhc1kotjegtne.apps.googleusercontent.com\", \"recaptchaSiteKey\": \"\"}"))
+          fetch('/firebase-applet-config.json', { cache: 'no-store' }).catch(() => null)
         ]);
-        if (!resp.ok) throw new Error('Missing /firebase-applet-config.json (HTTP ' + resp.status + ')');
-        cfg = await resp.json();
+        if (resp && resp.ok) {
+          cfg = await resp.json();
+        } else {
+          cfg = {
+            projectId: 'gen-lang-client-0890936121',
+            appId: '1:193269772900:web:7847c6dcc47a6a9c676571',
+            apiKey: 'AIzaSyAZyTMTfkM_TaxlDA5ykH-7xOM9rYBnXFs',
+            authDomain: 'gen-lang-client-0890936121.firebaseapp.com',
+            firestoreDatabaseId: 'ai-studio-metagenfapro-d41f1222-e1fd-4af0-ad1b-eb7d320b86d5',
+            storageBucket: 'gen-lang-client-0890936121.firebasestorage.app',
+            messagingSenderId: '193269772900'
+          };
+        }
         initializeApp = appMod.initializeApp;
         ({ getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } = authMod);
         ({ getFirestore, doc, getDoc, getDocFromServer, getDocs, onSnapshot, setDoc, updateDoc, deleteDoc, collection, query, where, orderBy, limit, writeBatch, serverTimestamp } = fsMod);
-        app = initializeApp(cfg);
+        app = (appMod.getApps && appMod.getApps().find((a) => a.name === '[DEFAULT]')) || initializeApp(cfg);
         auth = getAuth(app);
-        db = getFirestore(app, cfg.firestoreDatabaseId);
+        db = cfg.firestoreDatabaseId ? getFirestore(app, cfg.firestoreDatabaseId) : getFirestore(app);
         googleProvider = new GoogleAuthProvider();
         googleProvider.setCustomParameters({ prompt: 'select_account' });
         cloudReady = true;
